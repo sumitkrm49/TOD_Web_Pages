@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Increasing Affordable Housing Supply | Developer Feasibility Dashboard</title>
+<style>
+:root{--ink:#23303a;--muted:#66737d;--line:#e3e6ee;--bg:#f6f5fb;--card:#fff;--teal:#3d7f8c;--teal2:#e1f2f1;--green:#2f7d55;--amber:#9a6a12;--red:#a84848;--blue:#4a6fa5;
+ --p-mint:#bfe6d0;--p-sky:#c4dcf3;--p-lav:#dacff2;--p-rose:#f6c9c9;--p-peach:#f9dcb8;--p-butter:#f6e7a9;--p-grey:#dde2e7;--p-aqua:#c6ebe8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial, sans-serif}
+.wrap{max-width:1500px;margin:auto;padding:22px}
+header{background:linear-gradient(110deg,#d8efec 0%,#e3e3f6 55%,#f7e3ea 100%);color:var(--ink);padding:25px 22px;border-bottom:1px solid var(--line)}
+header .wrap{padding:0 22px}h1{font-size:30px;line-height:1.12;margin:4px 0 8px}h2{font-size:21px;margin:0 0 8px}h3{font-size:15px;margin:0 0 7px}
+.kicker{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.85;font-weight:bold}
+.sub{max-width:900px;color:#46565f;margin:0}
+.page{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:18px auto;padding:22px;box-shadow:0 3px 12px #16333d0b}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.panel{background:#fbfbfe;border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.control{padding-bottom:4px}.control label{display:flex;justify-content:space-between;gap:8px;font-weight:bold;color:#40545d;font-size:12px;margin-bottom:5px}
+.control output{color:var(--teal);font-weight:bold;white-space:nowrap}
+.control .ref{font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer}
+input[type=number]{width:100%;padding:8px 9px;border:1px solid #bdcbd0;border-radius:7px;background:white;color:var(--ink);font:inherit}
+select{width:100%;padding:9px;border:1px solid #bdcbd0;border-radius:7px;background:white;color:var(--ink);font:inherit}
+.resetbtn{margin-top:8px;width:100%;padding:8px 10px;border:1px solid var(--teal);border-radius:7px;background:var(--teal2);color:#155867;font:inherit;font-weight:bold;font-size:12px;cursor:pointer}.resetbtn:hover{background:var(--teal);color:#fff}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 4px}.presets .resetbtn{margin-top:0;padding:7px 6px;font-size:11.5px}
+.presets .resetbtn.on{background:var(--teal);color:#fff}
+.group{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--teal);font-weight:bold;margin:12px 0 6px;padding-top:8px;border-top:1px solid var(--line)}
+.small{font-size:11.5px;color:var(--muted)}.muted{color:var(--muted)}.tag{display:inline-block;border-radius:20px;padding:4px 9px;background:var(--teal2);color:#155867;font-size:11px;font-weight:bold}
+.metric{background:#f5f8f8;border:1px solid var(--line);border-radius:10px;padding:13px;min-height:92px}
+.metric .label{font-size:11px;color:var(--muted);font-weight:bold;text-transform:uppercase;letter-spacing:.4px}
+.metric .value{font-size:23px;font-weight:bold;margin-top:5px;letter-spacing:-.4px}
+.metric .note{font-size:11px;color:var(--muted);margin-top:3px}
+.verdict{border-radius:9px;padding:13px 15px;font-weight:bold;margin:10px 0}
+.good{background:#dff3e7;color:#22623f}.warn{background:#fdf0cf;color:#7a5410}.bad{background:#fbe1e1;color:#8c3434}.info{background:#e4ecfa;color:#34578a}
+.barline{height:11px;background:#e7edef;border-radius:10px;overflow:hidden}.barline i{display:block;height:100%;background:#9fcfd2;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left}th{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#f3f2fa}
+.right{text-align:right}td.right,th.right{text-align:right}.pill{font-size:10px;font-weight:bold;border-radius:12px;padding:3px 7px;background:#e9eff1;white-space:nowrap}
+.pill.good{background:#e5f4eb}.pill.warn{background:#fff3db}.pill.bad{background:#fbe8e8}
+svg{width:100%;height:auto;display:block}.chartbox{border:1px solid var(--line);border-radius:9px;padding:10px;background:white}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.callout{background:#eef6f5;border-left:3px solid #9fcfd2;padding:10px 12px;border-radius:0 7px 7px 0;font-size:12px;margin-top:10px}
+.footer{font-size:10.5px;color:var(--muted);margin-top:12px}
+.stategrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.state{background:#f7f9f9;border:1px solid var(--line);border-radius:8px;padding:10px}.state b{display:block;margin-bottom:3px}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.pagehead .n{color:var(--teal);font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+.note-red{background:#fff2f0;border:1px solid #efc8c3;padding:11px;border-radius:8px;color:#79352e;font-size:12px}
+.layout{display:grid;grid-template-columns:440px minmax(0,1fr);gap:16px;align-items:start}
+.results{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:linear-gradient(180deg,#fbfaff,#f7fbfa);border:1px solid #d9dcef;border-radius:14px;padding:16px}
+.reshead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.reshead h3{font-size:17px;margin:3px 0 0;color:var(--ink)}
+.reshead .verdict{margin:0;display:flex;align-items:center;gap:8px;max-width:560px}
+.reshead .verdict .vi{font-size:20px;line-height:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.ctitle{font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:8px}
+.row1{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.6fr);gap:12px}
+.row2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(220px,1fr);gap:12px;margin-top:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;border:1px solid #0000000a}
+.kpi .ic{width:36px;height:36px;border-radius:10px;background:#ffffffb0;display:grid;place-items:center;flex:none}
+.kpi .ic svg{width:20px;height:20px}
+.kpi .kl{font-size:10.5px;font-weight:bold;text-transform:uppercase;letter-spacing:.4px;color:#4f5d66}
+.kpi .kv{font-size:21px;font-weight:bold;letter-spacing:-.3px;margin-top:2px}
+.kpi .kn{font-size:11px;color:#56646d;margin-top:1px}
+.k-mint{background:var(--p-mint)}.k-sky{background:var(--p-sky)}.k-lav{background:var(--p-lav)}.k-peach{background:var(--p-peach)}.k-butter{background:var(--p-butter)}.k-rose{background:var(--p-rose)}.k-aqua{background:var(--p-aqua)}
+.gaugecap{text-align:center;font-size:11.5px;color:var(--muted);margin-top:-2px}
+.stack{display:flex;height:34px;border-radius:9px;overflow:hidden;gap:2px;background:#fff}
+.stack span{display:block;height:100%;min-width:2px;position:relative}
+.stack span b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;color:#2b3740;white-space:nowrap;overflow:hidden}
+.stackwrap{position:relative;padding-top:18px}
+.marker{position:absolute;top:0;bottom:-4px;border-left:2px dashed #4b5963}
+.marker i{position:absolute;top:0;left:4px;font-size:10.5px;font-style:normal;color:#33424b;white-space:nowrap;font-weight:bold}
+.marker.endlab i{left:auto;right:4px}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#4f5d66;margin-top:10px}
+.lg .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lgrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px;font-size:11.5px;margin-top:10px}
+.lgrow div{display:flex;justify-content:space-between;gap:6px}.lgrow span{color:#4f5d66}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:170px;margin:0 auto}
+.waffle i{aspect-ratio:1;border-radius:3px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:7px;border-radius:20px;padding:6px 11px;font-size:11.5px;border:1px solid #0000000d}
+.chip.good{background:#dff3e7;color:#22623f}.chip.warn{background:#fdf0cf;color:#7a5410}
+.chip b{font-weight:bold}
+.dumb{position:relative;height:52px;margin:6px 4px 0}
+.dumb .axis{position:absolute;left:0;right:0;top:20px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--p-rose) 0,var(--p-rose) var(--a),var(--p-butter) var(--a),var(--p-butter) var(--b),var(--p-mint) var(--b))}
+.dumb .lnk{position:absolute;top:22px;height:2px;background:#5c6b74}
+.dumb .pt{position:absolute;top:15px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid #fff;box-shadow:0 0 0 1px #8894a0}
+.dumb .pl{position:absolute;top:-1px;font-size:10.5px;transform:translateX(-50%);white-space:nowrap;color:#33424b}
+.dumb .pl.lo{top:34px}
+.minibars{margin-top:10px}
+.mb{display:grid;grid-template-columns:86px 1fr 74px;gap:8px;align-items:center;font-size:11.5px;margin:5px 0}
+.mb .t{height:12px;border-radius:6px;background:#f0f1f5;overflow:hidden}.mb .t i{display:block;height:100%;border-radius:6px}
+.mb .v{text-align:right;font-weight:bold}
+.bignum{font-size:26px;font-weight:bold;text-align:center;letter-spacing:-.4px}
+.subnum{text-align:center;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.tw{overflow-x:auto}
+.tight td,.tight th{padding:5px 6px}
+@media(max-width:800px){.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.controls{grid-template-columns:1fr}.stategrid{grid-template-columns:1fr 1fr}h1{font-size:25px}.wrap{padding:13px}.page{padding:15px}.results{position:static;max-height:none}.presets{grid-template-columns:1fr}}
+@media(max-width:1180px){.layout{grid-template-columns:1fr}.results{position:static;max-height:none}}
+@media(max-width:900px){.row1,.row2,.row3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media print{body{background:white}.wrap{max-width:none;padding:0 12mm}header{padding:12mm 0}.page{box-shadow:none;border:0;border-radius:0;margin:0;padding:8mm 0;break-after:page;page-break-after:always}.page:last-child{break-after:auto}.controls input,.controls select{print-color-adjust:exact}.no-print{display:none}.results{position:static;max-height:none;overflow:visible}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Policy design tool · city-wise scenario calculator · builder view</div>
+<h1>Increasing Affordable Housing Supply<span style="display:block;font-size:20px;font-weight:normal;margin-top:6px;color:#3f505a">How can developers be encouraged to build affordable housing?</span></h1>
+<p class="sub">Choose a city, housing category and plot size, then set the concession levers (FAR, fee waivers, EDC, stamp duty, construction finance and approval time).<br>All amounts are indicative model outputs, not sanctioned scheme benefits.</p>
+</div></header>
+<div class="wrap">
+
+<section class="page" id="page1">
+<div class="pagehead"><div><div class="n">Page 1 · Framework concessions and builder viability</div><h2>Set the city and the Framework concession package</h2><div class="muted">Inputs on the left; the developer result on the right updates automatically.</div></div><span class="tag">23 cities · 9 States</span></div>
+<div class="layout">
+<div>
+<div class="panel">
+<h3>Project profile</h3>
+<div class="control"><label>City <output id="cityMeta"></output></label><select id="city"></select></div>
+<div class="control"><label>Housing category (Graded Development Control)</label><select id="category">
+<option value="ews">Mandated EWS · up to 30 sq m · ₹12 L ceiling</option><option value="A" selected>Category A (LIG) · up to 45 sq m · ₹30 L</option><option value="B">Category B (MIG-I) · 45–60 sq m · ₹50 L</option><option value="C">Category C (MIG-II) · 60–90 sq m · ₹75 L</option>
+</select></div>
+<div class="control"><label>Housing scheme</label><select id="housingType">
+<option value="plotted" selected>Affordable Plotted</option><option value="group">Affordable Group Housing</option>
+</select></div>
+<div class="control"><label>Plot size <output id="plotOut"></output></label><input id="plot" type="range" min=".25" max="5" step=".25" value=".75"></div>
+<div class="control"><label>Zonal / base FAR <output id="baseFarOut"></output></label><input id="baseFar" type="range" min="0.5" max="5" step=".05" value="2"></div>
+<div class="controls" style="margin-top:6px">
+<div class="control"><label>Land rate, ₹/sq ft of plot <output id="landOut"></output></label><input id="landRate" type="number" min="50" max="20000" step="10"><div class="ref" id="landRef"></div></div>
+<div class="control"><label>Construction rate, ₹/sq ft <output id="constrOut"></output></label><input id="constrRate" type="number" min="800" max="6000" step="10"><div class="ref" id="constrRef"></div></div>
+</div>
+<button type="button" id="resetRates" class="resetbtn no-print" style="margin-top:2px">↺ Restore default rates for this city</button>
+<p class="small">Base FAR is pre-filled city-wise from the values supplied for this dashboard and can be adjusted. Actual buildability remains subject to planning rules, setbacks, ground coverage and infrastructure capacity.</p>
+</div>
+
+<div class="panel" style="margin-top:13px">
+<h3>Framework concessions (builder side)</h3>
+<div class="small">Presets load the instruments from the Model Affordable Housing Framework. Any slider can then be changed. Changing city, category or scheme re-applies the selected preset.</div>
+<div class="presets no-print">
+<button type="button" class="resetbtn" id="pConv">Conventional (no concessions)</button>
+<button type="button" class="resetbtn" id="pPkg">Framework GDC package</button>
+<button type="button" class="resetbtn" id="pAnx">Annexure Tier-2 case</button>
+</div>
+<div class="group">Floor area · Sections 6 and 7</div>
+<div class="controls">
+<div class="control"><label>Bonus base FAR <output id="bonusOut"></output></label><input id="bonus" type="range" min="0" max="1" step=".05" value="0"><div class="ref">GDC: A +1.00 · B +0.75 · C +0.50, over zonal norm</div></div>
+<div class="control"><label>Compensatory FAR (AH) <output id="compOut"></output></label><input id="comp" type="range" min="0" max="1.5" step=".05" value="0"><div class="ref">Tier schedule: I 1.50 · II 0.75 · III 0.50 · IV 0.35. Free of charge</div></div>
+<div class="control"><label>TDR loading <output id="tdrOut"></output></label><input id="tdr" type="range" min="0" max=".75" step=".05" value="0"><div class="ref">GDC: A +0.75 · B +0.50 · C +0.25. Bought at standard rate</div></div>
+<div class="control"><label>Setback applied, plots &lt; 0.2 ha <output id="setbackOut"></output></label><input id="setback" type="range" min="60" max="100" step="5" value="100"><div class="ref">GDC relief: A 60% · B 75% · C standard setback</div></div>
+</div>
+<div class="callout" id="farSummary"></div>
+
+<div class="group">Fees and charges · Sections 7 and 11</div>
+<div class="controls">
+<div class="control"><label>Licence &amp; scrutiny fee waiver <output id="feeOut"></output></label><input id="fee" type="range" min="0" max="100" step="5" value="0"><div class="ref">GDC: A 100% · B 50% · C full fee</div></div>
+<div class="control"><label>EDC / development-charge concession <output id="edcConcOut"></output></label><input id="edcConc" type="range" min="0" max="100" step="5" value="0"><div class="ref">Annexure: 50% for AH component. Wholly affordable projects: EDC exempt</div></div>
+<div class="control"><label>EDC deferred to occupancy <output id="edcDeferOut"></output></label><input id="edcDefer" type="range" min="0" max="100" step="5" value="0"><div class="ref">GDC: A 50% · B 75% · C pays at sanction. Affordable-majority: 100%</div></div>
+<div class="control"><label>Land stamp-duty set-off <output id="stampOut"></output></label><input id="stamp" type="range" min="0" max="100" step="5" value="0"><div class="ref">Set off against first-sale duty on qualifying floor area</div></div>
+</div>
+
+<div class="group">Finance, time and mandate · Sections 5, 8 and 11</div>
+<div class="controls">
+<div class="control"><label>Construction finance rate <output id="financeOut"></output></label><input id="finance" type="range" min="8" max="15" step=".5" value="14"><div class="ref">NCRPB refinance line for Tiers II–IV: 9% (Framework scenario)</div></div>
+<div class="control"><label>Approval turnaround <output id="approvalOut"></output></label><input id="approval" type="range" min="1" max="18" step="1" value="1"><div class="ref">Conventional 12–18 months; green channel / single window 30 days</div></div>
+<div class="control"><label>Mandated affordable (AH) share of homes <output id="ahOut"></output></label><input id="ah" type="range" min="0" max="100" step="5" value="40"><div class="ref">Annexure: 20% baseline, 40% reform. Majority test is 50%</div></div>
+<div class="control"><label>Construction cost change <output id="constructionOut"></output></label><input id="construction" type="range" min="-10" max="20" step="1" value="0"><div class="ref">Scenario cost shock, not a concession</div></div>
+</div>
+<div class="callout">Concessions are Framework proposals for adoption by each State/UT. They are scenario assumptions, not existing entitlements, and attach to delivery (additional FAR upfront; waivers and deferrals released against the occupancy certificate).</div>
+<button type="button" id="resetDefaults" class="resetbtn no-print">↺ Reset to defaults</button>
+</div>
+</div>
+
+<div class="results" id="resultsPanel">
+<div class="reshead"><div><div class="kicker" style="color:var(--teal);opacity:1">Final result · developer view</div><h3 id="resTitle">—</h3></div><div id="builderVerdict" class="verdict info">Adjust the sliders to calculate feasibility.</div></div>
+<div class="row1">
+ <div class="card"><div class="ctitle">Developer margin (post-tax, on revenue)</div><svg id="gauge" viewBox="0 0 300 200" role="img" aria-label="Margin gauge"></svg><div class="gaugecap" id="gaugeCap"></div></div>
+ <div class="kpis" id="kpis"></div>
+</div>
+<div class="row2">
+ <div class="card"><div class="ctitle">Where the sale price goes · ₹ per saleable sq ft</div><div id="priceStack"></div></div>
+ <div class="card"><div class="ctitle">Cost mix</div><svg id="donut" viewBox="0 0 220 220" role="img" aria-label="Cost mix donut" style="max-width:220px;margin:auto"></svg></div>
+</div>
+<div class="row3">
+ <div class="card"><div class="ctitle">Homes delivered</div><div id="homes"></div></div>
+ <div class="card"><div class="ctitle">Floor area build-up</div><div id="farStack"></div></div>
+ <div class="card"><div class="ctitle">Conventional vs this scenario</div><div id="convCompare"></div></div>
+</div>
+<div class="card" style="margin-top:12px"><div class="ctitle">Eligibility and guardrails</div><div id="eligibility" class="chips"></div><div id="eligNote" class="small" style="margin-top:8px"></div></div>
+<div class="callout" id="cityInsight"></div>
+</div>
+</div>
+<div class="footer">Baseline city inputs come from the “Six Principles of Affordable Housing, Tested” city model; land and construction costs are computed from its land and construction rates (editable per city), and margins follow from costs rather than being calibrated to Framework Figure 1. Concession values come from the Framework and its Technical Annexure.</div>
+</section>
+
+<section class="page" id="page2">
+<div class="pagehead"><div><div class="n">Page 2 · Framework schedule, comparison and annexure benchmark</div><h2>What the Framework offers, and what it does to developer returns</h2><div class="muted">Reference schedules from the Model Framework, a live three-way comparison for the selected city, and the Technical Annexure unit economics.</div></div><span class="tag">Builder view</span></div>
+<div class="grid">
+<div class="span12 panel"><h3>Selected city: conventional vs current sliders vs Framework package</h3><div id="compareTable" class="tw"></div><div class="small">The Framework package applies the Graded Development Control schedule for the selected category and the tier’s FAR schedule (filled bonus → compensatory → TDR within the tier ceiling; purchasable FAR is not used), 100% stamp-duty set-off, 30-day approval, 40% AH share and 9% construction finance for Tiers II–IV.</div></div>
+
+<div class="span6 panel"><h3>Graded Development Control (GDC) schedule</h3>
+<div class="tw"><table class="tight"><tr><th>Instrument</th><th>Category A</th><th>Category B</th><th>Category C</th></tr>
+<tr><td>Maximum carpet area</td><td>Up to 45 sq m</td><td>&gt;45 to 60 sq m</td><td>&gt;60 to 90 sq m</td></tr>
+<tr><td>Indexed price ceiling (base year)</td><td>₹30 lakh</td><td>₹50 lakh</td><td>₹75 lakh</td></tr>
+<tr><td>Bonus base FAR over zonal norm</td><td>+1.00</td><td>+0.75</td><td>+0.50</td></tr>
+<tr><td>Purchasable FAR tariff</td><td>25% of standard</td><td>50% of standard</td><td>100% of standard</td></tr>
+<tr><td>Max TDR loading over base</td><td>+0.75</td><td>+0.50</td><td>+0.25</td></tr>
+<tr><td>Ground coverage relief (plots &lt; 0.2 ha)</td><td>+10 pts</td><td>+5 pts</td><td>Zonal norm</td></tr>
+<tr><td>Setback relief (plots &lt; 0.2 ha)</td><td>60% of standard</td><td>75% of standard</td><td>Standard</td></tr>
+<tr><td>Licence &amp; scrutiny fees</td><td>100% waived</td><td>50% waived</td><td>Full fee</td></tr>
+<tr><td>External development charge</td><td>50% payable at OC</td><td>75% payable at OC</td><td>100% at sanction</td></tr>
+<tr><td>Minimum parking norm</td><td>0.5 ECS + 1 two-wheeler bay</td><td>1.0 ECS</td><td>1.0 ECS + 10% visitor</td></tr>
+<tr><td>Minimum abutting road</td><td colspan="3">9–12 m</td></tr>
+</table></div>
+<p class="small">Mandated EWS/LIG floor area is exempt from FAR. Mixed-category projects draw concessions pro rata. Affordable-majority projects (≥50% of homes in Mandated EWS or Category A, at least 100 homes) get full EDC deferral to occupancy and free TDR equal to 50% of EWS/LIG built-up area; wholly affordable projects are also exempt from EDC on the affordable floor area. Parking, open space and ground coverage are listed here but not modelled.</p></div>
+
+<div class="span6 panel"><h3>Tier-wise FAR schedule and parcel thresholds</h3>
+<div class="tw"><table class="tight"><tr><th>Tier</th><th>Max FAR ceiling</th><th>Zonal base</th><th>Purchasable</th><th>Compensatory (AH)</th><th>Min. plotted parcel</th><th>Min. group parcel</th></tr>
+<tr><td>I</td><td>4.0–5.5</td><td>2.00</td><td>2.00</td><td>1.50</td><td>1.0–2.0 ac</td><td>0.5 ac</td></tr>
+<tr><td>II</td><td>3.0–4.0</td><td>2.00</td><td>1.25</td><td>0.75</td><td>1.0–2.5 ac</td><td>0.5 ac</td></tr>
+<tr><td>III</td><td>2.5–3.0</td><td>1.75</td><td>0.75</td><td>0.50</td><td>1.0–2.5 ac</td><td>0.5 ac</td></tr>
+<tr><td>IV</td><td>2.0–2.5</td><td>1.50</td><td>0.65</td><td>0.35</td><td>1.0–2.0 ac</td><td>0.5 ac</td></tr></table></div>
+<p class="small">TOD zones may go up to 7.0 (not modelled). The dashboard treats the upper end of each ceiling as the hard cap.</p>
+<h3 style="margin-top:12px">Dominant lever by tier (Framework Section 5)</h3>
+<div class="tw"><table class="tight"><tr><th>Tier</th><th>Towns</th><th>Dominant lever</th></tr>
+<tr><td>I</td><td>Gurugram, Noida, Ghaziabad, Faridabad</td><td>Floor area (base and incentive FAR)</td></tr>
+<tr><td>II</td><td>Meerut, Sonipat, Panipat, Rohtak</td><td>FAR + fee waivers + finance together</td></tr>
+<tr><td>III</td><td>Alwar, Rewari, Hapur, Bulandshahr</td><td>Fee waivers + construction finance</td></tr>
+<tr><td>IV</td><td>Palwal, Baghpat, Shamli, Nuh</td><td>Construction finance + alternative supply format</td></tr></table></div>
+</div>
+
+<div class="span12 panel"><h3>City-wise developer result: conventional vs Framework package</h3>
+<div class="small">Uses the category and scheme selected on page 1, each city’s own base FAR and source plot-size benchmark, and the current construction-cost change.</div>
+<div id="allCities" class="tw"></div></div>
+
+<div class="span12 panel"><h3>Technical Annexure: comparative unit economics (Tier-2 NCR, 1 acre)</h3>
+<div class="small">Illustration for Sonipat, Meerut and Panipat-type towns. 1 acre (4,047 sq m) at ₹25,000/sq m = ₹10.12 crore; LIG unit of 45 sq m carpet (50 sq m FAR-accounted); hard cost ₹22,000/sq m = ₹11.00 lakh per unit. Buyer-side rows (sale price and end-user affordability) are left out of this dashboard.</div>
+<div class="grid" style="margin-top:8px">
+<div class="span6"><div class="tw"><table class="tight"><tr><th>Policy parameter</th><th>Baseline (conventional)</th><th>Proposed reform</th></tr>
+<tr><td>Permissible FAR</td><td>2.0</td><td>3.5</td></tr>
+<tr><td>Mandatory AH allocation</td><td>20% (illustrative)</td><td>40%</td></tr>
+<tr><td>Purchasable FAR rate</td><td>100% of base rate</td><td>10% of circle-rate basis</td></tr>
+<tr><td>Development charges</td><td>Standard schedule</td><td>50% concession for AH component</td></tr>
+<tr><td>Approval turnaround</td><td>12–18 months</td><td>30 days (single window)</td></tr></table></div></div>
+<div class="span6"><div class="tw"><table class="tight"><tr><th>₹ lakh per dwelling</th><th class="right">Baseline</th><th class="right">Reform</th><th>Change</th></tr>
+<tr><td>Land cost per unit</td><td class="right">6.25</td><td class="right">3.58</td><td>−42.7%</td></tr>
+<tr><td>Construction cost</td><td class="right">11.00</td><td class="right">11.00</td><td>Neutral</td></tr>
+<tr><td>Purchasable FAR charges</td><td class="right">3.20</td><td class="right">0.35</td><td>−89.1%</td></tr>
+<tr><td>Statutory / government charges</td><td class="right">3.50</td><td class="right">0.88</td><td>−74.9%</td></tr>
+<tr><td>Finance &amp; approval holding cost</td><td class="right">2.32</td><td class="right">0.50</td><td>−78.4%</td></tr>
+<tr><td><b>Total development cost</b></td><td class="right"><b>26.27</b></td><td class="right"><b>16.31</b></td><td><b>−37.9%</b></td></tr>
+<tr><td><b>Developer margin</b></td><td class="right"><b>2.23</b></td><td class="right"><b>2.32</b></td><td>Preserved</td></tr></table></div></div>
+<div class="span12"><div class="tw"><table class="tight"><tr><th>Output (homes)</th><th class="right">Baseline, 1 acre</th><th class="right">Reform, 1 acre</th><th class="right">Baseline, 100 acres</th><th class="right">Reform, 100 acres</th><th class="right">Net gain, 100 acres</th></tr>
+<tr><td>Total dwellings</td><td class="right">162</td><td class="right">283</td><td class="right">16,200</td><td class="right">28,300</td><td class="right">+12,100 (+74.7%)</td></tr>
+<tr><td>Market-rate units</td><td class="right">130</td><td class="right">170</td><td class="right">13,000</td><td class="right">17,000</td><td class="right">+4,000</td></tr>
+<tr><td>Affordable units (AH)</td><td class="right">32</td><td class="right">113</td><td class="right">3,200</td><td class="right">11,320</td><td class="right">+8,120 (+253.8%)</td></tr></table></div>
+<div class="small">Headline: reforms cut the unit production cost by about 34.6% and give over 3.5 times more affordable homes on the same parcel without project-specific VGF. The annexure counts homes at 50 sq m FAR-accounted area per unit; the dashboard counts at saleable area (carpet ÷ 0.65), so its home counts will differ.</div></div>
+</div></div>
+</div>
+<div class="footer">Annexure figures are reproduced as given in the “NCR Affordable Housing Framework Reforms” Technical Annexure (pages 7–8). Schedules are from the Model Affordable Housing Framework V1.1 (16-12-2026), a draft for consultation.</div>
+</section>
+
+<section class="page" id="page3">
+<div class="pagehead"><div><div class="n">Page 3 · Sources, assumptions and limitations</div><h2>What this dashboard uses — and what it assumes</h2><div class="muted">The calculator is a screening tool to support policy discussion, not a project appraisal or sanction.</div></div><span class="tag">Method notes</span></div>
+<div class="grid">
+<div class="span6 panel">
+<h3>Source documents</h3>
+<ol>
+<li><b>Six Principles of Affordable Housing, Tested</b> (earlier HTML dashboard). Source for the 23-city dataset, city tiers, State names, indicative sale rates, land/construction/finance cost inputs, statutory charge estimates, market absorption and the 15% developer-margin hurdle.</li>
+<li><b>NCR Affordable Housing Feasibility</b> (earlier HTML dashboard). Source for the calculator structure: plot size, base and additional FAR, construction finance rate and sensitivity testing.</li>
+<li><b>NCR Affordable Housing Framework Reforms: Technical Annexure</b> (pages 7–8). Source for the Tier-2 comparative unit economics, reform parameters (FAR 3.5, 40% AH, 10% purchasable FAR rate, 50% development-charge concession, 30-day approval) and output scale-up.</li>
+<li><b>Model Affordable Housing Framework for NCR, V1.1, 16-12-2026</b> (all pages). Source for the GDC schedule, tier FAR schedule, parcel thresholds, EDC deferral, stamp-duty set-off, green channel, affordable-majority rules, tier classification and Figure 1/2 margins.</li>
+</ol>
+<h3>States and cities covered</h3>
+<div id="stateList" class="stategrid"></div>
+<p class="small">23 cities across 9 States. The Framework covers the 16 NCR towns (Tiers I–IV). The other 7 cities are kept from the earlier dashboard; the Framework’s tier schedule is applied to them by analogy (II-A and II-B treated as Tier II, III as Tier III) and should be read as illustrative.</p>
+<h3 style="margin-top:12px">Conventional margin: this dashboard vs the two sources</h3>
+<div id="marginTable" class="tw"></div>
+<h3 style="margin-top:12px">Land rates used (₹ per sq ft of plot)</h3>
+<div id="landTable" class="tw"></div>
+</div>
+<div class="span6 panel">
+<h3>City-wise base FAR by housing scheme</h3><p class="small">The values below are user-provided working inputs and have not been independently verified as statutory limits. The calculator applies the relevant FAR based on the selected city and housing scheme.</p><table class="tight"><tr><th>City</th><th>State</th><th>Affordable Plotted</th><th>Affordable Group Housing</th></tr><tr><td>Gurugram</td><td>Haryana</td><td>2</td><td>2.25</td></tr><tr><td>Faridabad</td><td>Haryana</td><td>2</td><td>2.25</td></tr><tr><td>Sonipat</td><td>Haryana</td><td>2</td><td>2.25</td></tr><tr><td>Panipat</td><td>Haryana</td><td>2</td><td>2.25</td></tr><tr><td>Rohtak</td><td>Haryana</td><td>2</td><td>2.25</td></tr><tr><td>Rewari</td><td>Haryana</td><td>2</td><td>2.25</td></tr><tr><td>Palwal</td><td>Haryana</td><td>2</td><td>2.25</td></tr><tr><td>Nuh</td><td>Haryana</td><td>2</td><td>2.25</td></tr><tr><td>Noida</td><td>UP</td><td>2</td><td>3.5</td></tr><tr><td>Ghaziabad</td><td>UP</td><td>2</td><td>3.5</td></tr><tr><td>Meerut</td><td>UP</td><td>2</td><td>3.5</td></tr><tr><td>Hapur</td><td>UP</td><td>2</td><td>3.5</td></tr><tr><td>Bulandshahr</td><td>UP</td><td>2</td><td>3.5</td></tr><tr><td>Baghpat</td><td>UP</td><td>2</td><td>3.5</td></tr><tr><td>Shamli</td><td>UP</td><td>2</td><td>3.5</td></tr><tr><td>Alwar</td><td>Rajasthan</td><td>3</td><td>3</td></tr><tr><td>Coimbatore</td><td>Tamil Nadu</td><td>2</td><td>2</td></tr><tr><td>Rajkot</td><td>Gujarat</td><td>2.7</td><td>2.7</td></tr><tr><td>Nagpur</td><td>Maharashtra</td><td>2.25</td><td>2.25</td></tr><tr><td>Visakhapatnam</td><td>Andhra Pradesh</td><td>2</td><td>2.25</td></tr><tr><td>Tirupati</td><td>Andhra Pradesh</td><td>2</td><td>2.25</td></tr><tr><td>Warangal</td><td>Telangana</td><td>2</td><td>2.25</td></tr><tr><td>Bilaspur</td><td>Chhattisgarh</td><td>2</td><td>2.25</td></tr></table>
+<h3 style="margin-top:14px">Core model assumptions</h3>
+<ul>
+<li>Viability hurdle: <b>15% post-tax margin</b> on revenue; 8% to 15% is marginal. Tax is 25% on profit and nil on losses, as in the Framework.</li>
+<li>Saleable area is <b>85% of built-up area</b>; carpet-to-saleable conversion is <b>65%</b>.</li>
+<li>Unit size follows the Framework: the home is sized so that its price stays within the category ceiling (₹12 L / 30 L / 50 L / 75 L) up to the category’s maximum carpet area. Margin per sq ft does not depend on unit size; size drives the home count and sales pace.</li>
+<li><b>Land cost</b> per saleable sq ft = land rate (₹/sq ft of plot) ÷ (total FAR × buildability × 85% saleable). It uses the land rate in the page 3 table (current official rates for 9 NCR cities, Six Principles estimates elsewhere) unless you enter another. Stamp duty on the land purchase is not added.</li>
+<li><b>Construction cost</b> per saleable sq ft = construction rate × 1.045, the loading Six Principles applies in every city. It is within the 2025 range ANAROCK reports for affordable housing (₹1,500–2,500/sq ft nationally; ₹2,000–3,500 in NCR), at the low end for NCR.</li>
+<li><b>Other costs</b> (selling, overheads, approvals) are Six Principles’ own residual per sq ft for each city, held fixed. Margins are computed from these costs; they are not calibrated to Framework Figure 1 or to the Six Principles margins.</li>
+<li><b>Floor area:</b> total FAR = base + bonus + compensatory + TDR, filled in that order up to the tier ceiling. Land cost per sq ft falls with total FAR. A plot below the city’s best plot-size benchmark loses buildability (simplified setback penalty); the GDC setback relief shrinks that loss on plots under 0.2 ha.</li>
+<li><b>Purchasable FAR</b> has been removed as a lever; the tier schedule on page 2 is kept for reference only. <b>TDR</b> is priced at the standard rate. The standard rate is taken as land cost per sq ft at base FAR, the Framework’s own break-even ceiling. Free TDR for affordable-majority projects is taken as 50% × AH share × (base + bonus FAR).</li>
+<li><b>Statutory charges</b> are split 50:50 between licence/scrutiny fees and EDC and allied levies (an assumption to replace with the State schedule). The fee waiver applies to the first part; the EDC concession and deferral to the second. Deferral to occupancy saves about one year of interest on the deferred EDC.</li>
+<li><b>Stamp-duty set-off</b> is worth, at 100%, 0.8% of revenue in Tiers I–II, 1.5% in Tier III and 1.9% in Tier IV, equal to the 0.6 / 1.1 / 1.4 margin points shown in Framework Figure 2.</li>
+<li><b>Approval time:</b> the finance/carry component moves linearly from 100% at 15 months (mid-point of the 12–18 month conventional range) to 21.6% at 30 days, matching the Annexure’s 78.4% fall in holding cost.</li>
+<li><b>Construction finance</b> scales the source finance cost in proportion to the rate (14% conventional).</li>
+<li>The <b>AH share</b> counts affordable homes and tests the affordable-majority rule. As in the Annexure, it does not change the per-unit margin.</li>
+</ul>
+</div>
+<div class="span12 note-red"><b>Important limitations and cautions</b><br>
+1. Land and construction rates are the Six Principles estimates for peripheral locations suitable for affordable housing. Land rates for 9 NCR cities have been updated to current official collector/circle rates or the NCRPB Technical Annexure benchmark (see the land-rate table above). The other 14 cities still use the undated Six Principles estimates; enter State collector/circle rates for them in the page 1 boxes before decisions (Framework Annexure-VI, C.2). Sale rates have not been updated and may also be out of date.<br>
+2. All concession sliders are Framework proposals. The Framework is a model instrument: it binds only once a State/UT adopts it through its building byelaws, licensing policy and schedule of charges.<br>
+3. Lever sizes come from the source cost model. For Tiers III and IV the Framework’s own workbench shows larger gains from fee waivers and cheaper finance (Figure 2: Alwar +6.0 and +6.1 points, Palwal +7.5 and +12.3 points) because it carries a heavier holding cost for slow sales. This dashboard understates those two levers in the outer towns.<br>
+4. The Framework notes that apartments in Tier III and IV towns stay below the hurdle even with every lever, and recommends low-rise, builder-floor and serviced-plot formats (Section 9). Small Residential Development, rental and co-living categories, vacancy surcharge, shelter fee and TOD allowances are not modelled.<br>
+5. Mandated EWS/LIG units are priced at construction cost under the Framework and compensated through FAR. The dashboard does not net a cross-subsidy loss on those units, in line with the Annexure, which keeps developer margin per unit unchanged.<br>
+6. Ground coverage, parking, open space, GST, RERA, taxes beyond the 25% on profit, infrastructure obligations, land assembly, phasing and developer IRR are not modelled. Section 80-IBA is not treated as a live benefit (approval window closed 31 March 2022). Extra supply may also move market prices.<br>
+7. The earlier dashboard’s setback penalty reduced land cost per sq ft on small plots; it now raises it, as less floor area can be built.<br>
+8. Buyer-side tests (EMI, PMAY-U 2.0 interest subsidy and AHP eligibility, price pass-through) are outside this version by design.
+</div>
+<div class="span12 panel">
+<h3>How to read the result</h3>
+<table><tr><th>Test</th><th>Pass condition</th><th>What it means</th></tr>
+<tr><td>Builder viability</td><td>Post-tax margin ≥ 15%</td><td>Indicative commercial hurdle achieved.</td></tr>
+<tr><td>Marginal builder case</td><td>Margin 8% to below 15%</td><td>May need more FAR, fee waivers, cheaper finance or faster approvals.</td></tr>
+<tr><td>Not viable</td><td>Margin below 8%</td><td>Concessions in the model do not close the gap; consider a low-rise or plotted format.</td></tr>
+<tr><td>Guardrails</td><td>Total FAR within tier ceiling; parcel at or above minimum; affordable-majority test</td><td>Concessions are valid only where the project qualifies under the Framework.</td></tr></table>
+</div>
+</div>
+<div class="footer">Prepared from the earlier dashboard inputs plus the Technical Annexure and the Model Affordable Housing Framework V1.1. All slider-driven outputs are scenario estimates. Validate inputs, planning rules and State notifications before circulating as a policy recommendation.</div>
+</section>
+<div class="no-print small" style="text-align:center;padding:8px 0 22px">Tip: use your browser’s Print → Save as PDF to export the three dashboard pages.</div>
+</div>
+
+<script>
+const CITIES = [{"name": "Gurugram", "state": "Haryana", "tier": "I", "priceRate": 9500, "landRate": 8035, "constrRate": 2500, "depth": 38, "costLand": 976, "costConstr": 2614, "costInt": 189, "costTotal": 5350, "chargesPerSqft": 346, "base": 0.325, "best": 0.5, "sixLand": 3000}, {"name": "Noida", "state": "Uttar Pradesh", "tier": "I", "priceRate": 7000, "landRate": 4088, "constrRate": 2420, "depth": 42, "costLand": 478, "costConstr": 2530, "costInt": 101, "costTotal": 4276, "chargesPerSqft": 263, "base": 0.276, "best": 0.75, "sixLand": 2000}, {"name": "Ghaziabad", "state": "Uttar Pradesh", "tier": "I", "priceRate": 6900, "landRate": 2870, "constrRate": 2380, "depth": 34, "costLand": 454, "costConstr": 2488, "costInt": 94, "costTotal": 4151, "chargesPerSqft": 249, "base": 0.284, "best": 0.75, "sixLand": 1750}, {"name": "Faridabad", "state": "Haryana", "tier": "I", "priceRate": 6000, "landRate": 4444, "constrRate": 2350, "depth": 28, "costLand": 520, "costConstr": 2457, "costInt": 162, "costTotal": 4264, "chargesPerSqft": 280, "base": 0.207, "best": 0.75, "sixLand": 1600}, {"name": "Sonipat", "state": "Haryana", "tier": "II", "priceRate": 4350, "landRate": 2323, "constrRate": 2150, "depth": 13, "costLand": 396, "costConstr": 2248, "costInt": 247, "costTotal": 3754, "chargesPerSqft": 218, "base": 0.099, "best": 0.5, "sixLand": 1100}, {"name": "Meerut", "state": "Uttar Pradesh", "tier": "II", "priceRate": 4200, "landRate": 5165, "constrRate": 2100, "depth": 16, "costLand": 261, "costConstr": 2195, "costInt": 171, "costTotal": 3406, "chargesPerSqft": 185, "base": 0.141, "best": 1, "sixLand": 900}, {"name": "Panipat", "state": "Haryana", "tier": "II", "priceRate": 3900, "landRate": 2323, "constrRate": 2080, "depth": 11, "costLand": 324, "costConstr": 2175, "costInt": 211, "costTotal": 3477, "chargesPerSqft": 201, "base": 0.071, "best": 0.35, "sixLand": 800}, {"name": "Rohtak", "state": "Haryana", "tier": "II", "priceRate": 3800, "landRate": 2323, "constrRate": 2050, "depth": 10, "costLand": 303, "costConstr": 2143, "costInt": 205, "costTotal": 3400, "chargesPerSqft": 195, "base": 0.068, "best": 0.35, "sixLand": 750}, {"name": "Rewari", "state": "Haryana", "tier": "III", "priceRate": 3300, "landRate": 2933, "constrRate": 1980, "depth": 7, "costLand": 312, "costConstr": 2070, "costInt": 265, "costTotal": 3291, "chargesPerSqft": 172, "base": -0.054, "best": 0.35, "sixLand": 600}, {"name": "Alwar", "state": "Rajasthan", "tier": "III", "priceRate": 3100, "landRate": 500, "constrRate": 1950, "depth": 8, "costLand": 196, "costConstr": 2039, "costInt": 289, "costTotal": 3152, "chargesPerSqft": 149, "base": -0.051, "best": 0.75, "sixLand": 500}, {"name": "Hapur", "state": "Uttar Pradesh", "tier": "III", "priceRate": 3000, "landRate": 480, "constrRate": 1930, "depth": 6, "costLand": 189, "costConstr": 2018, "costInt": 297, "costTotal": 3091, "chargesPerSqft": 144, "base": -0.066, "best": 0.5, "sixLand": 480}, {"name": "Bulandshahr", "state": "Uttar Pradesh", "tier": "III", "priceRate": 2900, "landRate": 420, "constrRate": 1900, "depth": 5, "costLand": 193, "costConstr": 1986, "costInt": 320, "costTotal": 3068, "chargesPerSqft": 139, "base": -0.132, "best": 0.5, "sixLand": 420}, {"name": "Palwal", "state": "Haryana", "tier": "IV", "priceRate": 2800, "landRate": 380, "constrRate": 1860, "depth": 4, "costLand": 179, "costConstr": 1945, "costInt": 369, "costTotal": 3059, "chargesPerSqft": 134, "base": -0.186, "best": 0.5, "sixLand": 380}, {"name": "Shamli", "state": "Uttar Pradesh", "tier": "IV", "priceRate": 2400, "landRate": 260, "constrRate": 1820, "depth": 3, "costLand": 133, "costConstr": 1903, "costInt": 381, "costTotal": 2919, "chargesPerSqft": 117, "base": -0.426, "best": 0.25, "sixLand": 260}, {"name": "Baghpat", "state": "Uttar Pradesh", "tier": "IV", "priceRate": 2500, "landRate": 300, "constrRate": 1840, "depth": 3, "costLand": 149, "costConstr": 1924, "costInt": 401, "costTotal": 2990, "chargesPerSqft": 122, "base": -0.39, "best": 0.35, "sixLand": 300}, {"name": "Nuh", "state": "Haryana", "tier": "IV", "priceRate": 2200, "landRate": 220, "constrRate": 1800, "depth": 2, "costLand": 125, "costConstr": 1882, "costInt": 450, "costTotal": 2936, "chargesPerSqft": 111, "base": -0.607, "best": 0.25, "sixLand": 220}, {"name": "Visakhapatnam", "state": "Andhra Pradesh", "tier": "II-A", "priceRate": 4200, "landRate": 1100, "constrRate": 1980, "depth": 15, "costLand": 313, "costConstr": 2070, "costInt": 157, "costTotal": 3253, "chargesPerSqft": 129, "base": 0.1687, "best": 1, "sixLand": 1100}, {"name": "Coimbatore", "state": "Tamil Nadu", "tier": "II-A", "priceRate": 4500, "landRate": 1500, "constrRate": 2020, "depth": 13, "costLand": 551, "costConstr": 2112, "costInt": 255, "costTotal": 3738, "chargesPerSqft": 163, "base": 0.1241, "best": 0.5, "sixLand": 1500}, {"name": "Nagpur", "state": "Maharashtra", "tier": "II-A", "priceRate": 3800, "landRate": 1050, "constrRate": 1920, "depth": 11, "costLand": 412, "costConstr": 2007, "costInt": 280, "costTotal": 3486, "chargesPerSqft": 170, "base": 0.0617, "best": 0.5, "sixLand": 1050}, {"name": "Warangal", "state": "Telangana", "tier": "II-B", "priceRate": 3200, "landRate": 700, "constrRate": 1820, "depth": 7, "costLand": 244, "costConstr": 1903, "costInt": 272, "costTotal": 2987, "chargesPerSqft": 110, "base": 0.0495, "best": 0.75, "sixLand": 700}, {"name": "Rajkot", "state": "Gujarat", "tier": "II-B", "priceRate": 3400, "landRate": 900, "constrRate": 1800, "depth": 10, "costLand": 243, "costConstr": 1882, "costInt": 216, "costTotal": 2977, "chargesPerSqft": 102, "base": 0.0903, "best": 0.75, "sixLand": 900}, {"name": "Tirupati", "state": "Andhra Pradesh", "tier": "III", "priceRate": 2900, "landRate": 550, "constrRate": 1730, "depth": 5.5, "costLand": 223, "costConstr": 1809, "costInt": 298, "costTotal": 2852, "chargesPerSqft": 96, "base": 0.0092, "best": 0.75, "sixLand": 550}, {"name": "Bilaspur", "state": "Chhattisgarh", "tier": "III", "priceRate": 2500, "landRate": 400, "constrRate": 1650, "depth": 3.5, "costLand": 195, "costConstr": 1725, "costInt": 328, "costTotal": 2716, "chargesPerSqft": 86, "base": -0.0967, "best": 0.5, "sixLand": 400}];
+const OLD_BASE = {"Gurugram": 0.323, "Noida": 0.2878, "Ghaziabad": 0.296, "Faridabad": 0.211, "Sonipat": 0.0992, "Meerut": 0.1414, "Panipat": 0.0745, "Rohtak": 0.0721, "Rewari": -0.0071, "Alwar": -0.0232, "Hapur": -0.0381, "Bulandshahr": -0.0762, "Palwal": -0.1053, "Shamli": -0.2502, "Baghpat": -0.2242, "Nuh": -0.3753};
+const $=id=>document.getElementById(id);
+const CITY_FAR = {"Gurugram":{"plotted":2.0,"group":2.25},"Faridabad":{"plotted":2.0,"group":2.25},"Sonipat":{"plotted":2.0,"group":2.25},"Panipat":{"plotted":2.0,"group":2.25},"Rohtak":{"plotted":2.0,"group":2.25},"Rewari":{"plotted":2.0,"group":2.25},"Palwal":{"plotted":2.0,"group":2.25},"Nuh":{"plotted":2.0,"group":2.25},"Noida":{"plotted":2.0,"group":3.5},"Ghaziabad":{"plotted":2.0,"group":3.5},"Meerut":{"plotted":2.0,"group":3.5},"Hapur":{"plotted":2.0,"group":3.5},"Bulandshahr":{"plotted":2.0,"group":3.5},"Baghpat":{"plotted":2.0,"group":3.5},"Shamli":{"plotted":2.0,"group":3.5},"Alwar":{"plotted":3.0,"group":3.0},"Coimbatore":{"plotted":2.0,"group":2.0},"Rajkot":{"plotted":2.7,"group":2.7},"Nagpur":{"plotted":2.25,"group":2.25},"Visakhapatnam":{"plotted":2.0,"group":2.25},"Tirupati":{"plotted":2.0,"group":2.25},"Warangal":{"plotted":2.0,"group":2.25},"Bilaspur":{"plotted":2.0,"group":2.25}};
+
+// ---- Framework data (Model Affordable Housing Framework V1.1 and Technical Annexure) ----
+const TIERS={
+ I:{cap:[4.0,5.5],purch:2.0,comp:1.5,minPlotted:1.0,minGroup:.5,stamp:.008,lever:'Floor area is the strongest lever and costs the State no cash.'},
+ II:{cap:[3.0,4.0],purch:1.25,comp:.75,minPlotted:1.0,minGroup:.5,stamp:.008,lever:'No single lever is enough: FAR, fee waivers and cheaper finance matter about equally.'},
+ III:{cap:[2.5,3.0],purch:.75,comp:.5,minPlotted:1.0,minGroup:.5,stamp:.0147,lever:'Extra FAR helps little; fee waivers and cheaper construction finance do more.'},
+ IV:{cap:[2.0,2.5],purch:.65,comp:.35,minPlotted:1.0,minGroup:.5,stamp:.0187,lever:'Construction finance matters most; apartments barely break even, so serviced plots and builder floors are the better format.'}
+};
+const CATS={
+ ews:{name:'Mandated EWS',max:30,min:30,ceil:1200000,gdc:'A',ceilTxt:'₹12 L'},
+ A:{name:'Category A',max:45,min:30,ceil:3000000,gdc:'A',ceilTxt:'₹30 L'},
+ B:{name:'Category B',max:60,min:45,ceil:5000000,gdc:'B',ceilTxt:'₹50 L'},
+ C:{name:'Category C',max:90,min:60,ceil:7500000,gdc:'C',ceilTxt:'₹75 L'}
+};
+const GDC={A:{bonus:1,tariff:25,tdr:.75,fee:100,edcDefer:50,setback:60},B:{bonus:.75,tariff:50,tdr:.5,fee:50,edcDefer:75,setback:75},C:{bonus:.5,tariff:100,tdr:.25,fee:0,edcDefer:0,setback:100}};
+const SALE_EFF=.85, CONSTR_LOAD=1.045;   // saleable share of built-up area; Six Principles construction loading
+const LAND_SRC={"Gurugram": "Dwarka Expressway ₹30–40 Cr/acre, midpoint ₹35 Cr/acre (Knight Frank, approximate rate discussed by phone, about 1–3 years old)", "Faridabad": "Collector rate, licensed colonies Sectors 79–83 (Greater Faridabad): ₹47,840/sq m (Square Yards); 2026-27 revision raised this area further", "Noida": "Circle rate 2025-26, lowest residential-plot band: ₹44,000/sq m (Bajaj Finserv)", "Ghaziabad": "Duhai (Ghaziabad periphery) ₹10–15 Cr/acre, midpoint ₹12.5 Cr/acre (Knight Frank, approximate rate discussed by phone, about 1–3 years old)", "Sonipat": "NCRPB Technical Annexure Tier-2 land benchmark: ₹25,000/sq m", "Meerut": "Meerut ₹20–25 Cr/acre, midpoint ₹22.5 Cr/acre (Knight Frank, approximate rate discussed by phone, about 1–3 years old)", "Panipat": "NCRPB Technical Annexure Tier-2 land benchmark: ₹25,000/sq m", "Rohtak": "NCRPB Technical Annexure Tier-2 land benchmark: ₹25,000/sq m", "Rewari": "Collector rate 2026, HUDA released land (residential), Rewari tehsil: ₹26,400/sq yd (Haryana ULB collector-rate list)"};
+const RATES={};function rateOf(c){return RATES[c.name]||{land:c.landRate,constr:c.constrRate}}
+const LICENCE_SHARE=.5;          // share of statutory charges that is licence / scrutiny fee (assumption)
+const SQFT=10.7639, ACRE=4046.856, HECTARE_ACRE=0.4942;
+const CONC=['bonus','comp','tdr','setback','fee','edcConc','edcDefer','stamp','finance','approval','ah'];
+const ALL=CONC.concat(['construction']);
+
+CITIES.forEach(c=>{
+ c.fwTier=({'I':'I','II':'II','III':'III','IV':'IV','II-A':'II','II-B':'II'})[c.tier];
+ c.ncr=['Haryana','Uttar Pradesh','Rajasthan'].includes(c.state);
+ c.fig1=c.ncr?c.base:null;                     // Framework Figure 1 margin, kept for reference only
+ c.other=c.costTotal-c.costLand-c.costConstr-c.costInt-c.chargesPerSqft; // Six Principles 'other' costs (selling, overheads, approvals)
+});
+
+const fmt=(n,d=1)=>Number(n).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=n=>{if(!isFinite(n))return "—";let a=Math.abs(n);return (n<0?"−":"")+"₹"+(a>=1e7?(a/1e7).toFixed(2)+" Cr":a>=1e5?(a/1e5).toFixed(2)+" L":Math.round(a).toLocaleString('en-IN'));};
+const pct=n=>(n<0?"−":"")+(Math.abs(n)*100).toFixed(1)+"%";
+const pp=n=>(n>=0?"+":"−")+Math.abs(n*100).toFixed(1)+" pp";
+const r2=x=>Math.round(x*100)/100;
+function val(id){return Number($(id).value)}
+function setOut(id,txt){$(id).textContent=txt}
+function selected(){return CITIES.find(c=>c.name===$('city').value)||CITIES[0]}
+function loadRates(){const c=selected(),R=rateOf(c);$('landRate').value=R.land;$('constrRate').value=R.constr}
+function readRates(){const c=selected(),l=Number($('landRate').value),k=Number($('constrRate').value);
+ if(l>0&&k>0){if(l===c.landRate&&k===c.constrRate)delete RATES[c.name];else RATES[c.name]={land:l,constr:k}}}
+function rateLabels(c){const R=rateOf(c);
+ setOut('landOut','₹'+(R.land*43560/1e7).toFixed(2)+' Cr/acre');
+ setOut('constrOut','₹'+Math.round(R.constr*CONSTR_LOAD).toLocaleString('en-IN')+'/saleable sq ft');
+ $('landRef').textContent=(LAND_SRC[c.name]?`Default ₹${c.landRate.toLocaleString('en-IN')}/sq ft — ${LAND_SRC[c.name]}. Six Principles had ₹${c.sixLand.toLocaleString('en-IN')}.`:`Default ₹${c.landRate.toLocaleString('en-IN')}/sq ft — Six Principles estimate; no current official rate found, enter the district collector/circle rate.`)+(RATES[c.name]&&RATES[c.name].land!==c.landRate?' · edited':'');
+ $('constrRef').textContent=`Six Principles: ₹${c.constrRate.toLocaleString('en-IN')}/sq ft (×${CONSTR_LOAD} loading)`+(RATES[c.name]&&RATES[c.name].constr!==c.constrRate?' · edited':'');}
+function applyCityFar(){const c=selected(),s=$('housingType').value;$('baseFar').value=(CITY_FAR[c.name]||{plotted:2,group:2})[s]}
+function approvalFactor(m){return .216+.784*(m-1)/14}
+
+// ---- Core engine: one function used by the live result, the comparison and the city table ----
+function model(c,p){
+ const cat=CATS[p.cat],T=TIERS[c.fwTier];
+ // unit sized to stay inside the category price ceiling (Framework Section 3)
+ const carpetCeil=(cat.ceil/c.priceRate)/SQFT*.65;
+ const carpet=Math.min(cat.max,carpetCeil);
+ const saleableSqm=carpet/.65,saleableSqft=saleableSqm*SQFT;
+ const plotSqm=p.plot*ACRE,refPlot=c.best||.75;
+ const rawSb=p.plot<refPlot?Math.max(.55,Math.sqrt(p.plot/refPlot)):1;
+ const relief=p.plot<HECTARE_ACRE?p.setback/100:1;
+ const sb=1-(1-rawSb)*relief;
+ // FAR fill order within the tier ceiling: bonus, compensatory, purchasable, TDR
+ let room=Math.max(0,T.cap[1]-p.baseFar);
+ const take=x=>{const t=r2(Math.min(x,room));room=r2(room-t);return t};
+ const bonus=take(p.bonus),comp=take(p.comp),purch=take(p.purch||0),tdr=take(p.tdr);
+ const requested=p.baseFar+p.bonus+p.comp+(p.purch||0)+p.tdr;
+ const totalNominal=p.baseFar+bonus+comp+purch+tdr;
+ const totalFar=totalNominal*sb;
+ const built=plotSqm*totalFar,saleProj=built*.85;
+ const units=Math.max(1,Math.floor(saleProj/saleableSqm));
+ const salesQ=units/Math.max(.5,c.depth);
+ const refUnits=Math.max(1,Math.floor(refPlot*ACRE*p.baseFar*.85/saleableSqm));
+ const refQ=refUnits/Math.max(.5,c.depth);
+ const carry=Math.min(2,(10+salesQ/2)/(10+refQ/2));
+ const ahUnits=Math.round(units*p.ah/100);
+ const major=(p.cat==='ews'||p.cat==='A')&&p.ah>=50&&units>=100;
+ const wholly=major&&p.ah>=100;
+ // costs per saleable sq ft
+ const R=rateOf(c);
+ const residual=c.other;
+ const landCost=R.land/(totalNominal*sb*SALE_EFF);      // plot cost spread over the saleable floor area actually built
+ const std=R.land/(p.baseFar*SALE_EFF);                 // standard rate of TDR = land cost per saleable sq ft at base FAR
+ const tdrFree=major?Math.min(tdr,.5*(p.ah/100)*(p.baseFar+bonus)):0;
+ const farCost=std*(purch*(p.tariff??100)/100+(tdr-tdrFree))/totalNominal;
+ const constructionCost=R.constr*CONSTR_LOAD*(1+p.construction/100);
+ const financeCost=c.costInt*(p.finance/14)*carry*approvalFactor(p.approval);
+ const licence=c.chargesPerSqft*LICENCE_SHARE*(1-p.fee/100);
+ const edc=c.chargesPerSqft*(1-LICENCE_SHARE)*(1-(wholly?100:p.edcConc)/100);
+ const edcSaving=edc*(major?100:p.edcDefer)/100*(p.finance/100);
+ const stampSaving=p.stamp/100*T.stamp*c.priceRate;
+ const chargeCost=Math.max(0,licence+edc-edcSaving-stampSaving);
+ const cost=residual+landCost+farCost+constructionCost+financeCost+chargeCost;
+ const pre=(c.priceRate-cost)/c.priceRate;
+ const margin=pre>0?pre*.75:pre;
+ const revenue=c.priceRate*saleProj*SQFT;
+ return {cat,T,carpet,carpetCeil,saleableSqft,bonus,comp,purch,tdr,tdrFree,requested,totalNominal,totalFar,sb,units,ahUnits,salesQ,carry,major,wholly,
+  residual,landCost,farCost,constructionCost,financeCost,chargeCost,cost,margin,revenue,profit:margin*revenue,
+  unitPrice:c.priceRate*saleableSqft,capHit:requested>T.cap[1]+1e-9};
+}
+function readParams(){const p={cat:$('category').value,scheme:$('housingType').value,plot:val('plot'),baseFar:val('baseFar'),purch:0,tariff:100};ALL.forEach(k=>p[k]=val(k));return p}
+function convP(){return {bonus:0,comp:0,tdr:0,setback:100,fee:0,edcConc:0,edcDefer:0,stamp:0,finance:14,approval:15,ah:20}}
+function pkgP(c,p){
+ const g=GDC[CATS[p.cat].gdc],T=TIERS[c.fwTier];let room=Math.max(0,T.cap[1]-p.baseFar);
+ const take=x=>{const t=r2(Math.min(x,room));room=r2(room-t);return t};
+ const bonus=take(g.bonus),comp=take(T.comp),tdr=take(g.tdr);
+ return {bonus,comp,tdr,setback:g.setback,fee:g.fee,edcConc:0,edcDefer:g.edcDefer,stamp:100,finance:c.fwTier==='I'?14:9,approval:1,ah:40};
+}
+function anxP(c,p){
+ const T=TIERS[c.fwTier];let room=Math.max(0,T.cap[1]-p.baseFar);
+ const bonus=r2(Math.min(1,room));
+ return {bonus,comp:0,tdr:0,setback:100,fee:0,edcConc:50,edcDefer:0,stamp:0,finance:14,approval:1,ah:40};
+}
+let preset='pkg';
+function setVals(o){Object.entries(o).forEach(([k,v])=>$(k).value=v)}
+function updateTierLimits(){const T=TIERS[selected().fwTier];$('comp').max=T.comp}
+function applyPreset(name){
+ preset=name;updateTierLimits();
+ const c=selected(),p=readParams();
+ if(name==='conv')setVals(convP());
+ else if(name==='pkg')setVals(pkgP(c,p));
+ else if(name==='anx')setVals(anxP(c,p));
+ calculate();
+}
+function minParcel(c,scheme){const T=TIERS[c.fwTier];return scheme==='plotted'?T.minPlotted:T.minGroup}
+function verdictOf(m){return m>=.15?['good','PASS','BUILDER PASS — estimated margin meets the 15% hurdle.']:m>=.08?['warn','MARGINAL','MARGINAL — below the 15% hurdle; more concessions, phasing or a different format may be required.']:['bad','FAIL','BUILDER FAIL — estimated margin is below the 8% marginal threshold.']}
+const approvalTxt=m=>m<=1?'30 days':m+' months';
+
+function calculate(){
+ const c=selected(),p=readParams(),r=model(c,p),conv=model(c,{...p,...convP()}),T=r.T,cat=r.cat;
+ setOut('cityMeta',`Tier ${c.fwTier} · ${c.state}`);rateLabels(c);
+ setOut('plotOut',p.plot.toFixed(2)+' acres');setOut('baseFarOut',p.baseFar.toFixed(2).replace(/\.?0+$/,''));
+ setOut('bonusOut','+'+p.bonus.toFixed(2));setOut('compOut','+'+p.comp.toFixed(2));setOut('tdrOut','+'+p.tdr.toFixed(2));setOut('setbackOut',p.setback+'%');
+ setOut('feeOut',p.fee+'%');setOut('edcConcOut',p.edcConc+'%');setOut('edcDeferOut',p.edcDefer+'%');setOut('stampOut',p.stamp+'%');
+ setOut('financeOut',p.finance.toFixed(1)+'%');setOut('approvalOut',approvalTxt(p.approval));setOut('ahOut',p.ah+'%');setOut('constructionOut',(p.construction>0?'+':'')+p.construction+'%');
+ $('farSummary').innerHTML=`<b>Total FAR ${r.totalNominal.toFixed(2)}</b> = base ${p.baseFar.toFixed(2)} + bonus ${r.bonus.toFixed(2)} + compensatory ${r.comp.toFixed(2)} + TDR ${r.tdr.toFixed(2)}. Tier ${c.fwTier} ceiling ${T.cap[0].toFixed(1)}–${T.cap[1].toFixed(1)}.${r.capHit?` <b>Requested ${r.requested.toFixed(2)} was trimmed to the ceiling.</b>`:''}`;
+ document.querySelectorAll('.presets .resetbtn').forEach(b=>b.classList.remove('on'));
+ const pb={conv:'pConv',pkg:'pPkg',anx:'pAnx'}[preset];if(pb)$(pb).classList.add('on');
+
+ renderResults(c,p,r,conv);
+ renderCompare(c,p);renderAll(p);renderMarginTable();
+}
+
+// ---- infographic result panel ----
+const PAL={land:'#f2b8b8',tdr:'#f6d2a4',constr:'#b4d3f0',fin:'#cdbff0',stat:'#f1df93',other:'#d3d9df',profit:'#a9dcc0',ah:'#cdbff0',mkt:'#a9dcc0',base:'#b4d3f0',bonus:'#a9dcc0',comp:'#cdbff0',tdrF:'#f6d2a4'};
+const ICON={home:'<svg viewBox="0 0 24 24" fill="none" stroke="#3f4d56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+ coin:'<svg viewBox="0 0 24 24" fill="none" stroke="#3f4d56" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 11h6M13 11c0 3-2 4-4 4l5 3"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="#3f4d56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+ ruler:'<svg viewBox="0 0 24 24" fill="none" stroke="#3f4d56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg>',
+ layers:'<svg viewBox="0 0 24 24" fill="none" stroke="#3f4d56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+ cost:'<svg viewBox="0 0 24 24" fill="none" stroke="#3f4d56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'};
+const r0=v=>Math.round(v).toLocaleString('en-IN');
+function gaugeSVG(m,cm){
+ const lo=-.3,hi=.4,cx=150,cy=145,R=112,w=22;
+ const ang=v=>Math.PI*(1-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo));
+ const pt=(v,rr)=>[cx+rr*Math.cos(ang(v)),cy-rr*Math.sin(ang(v))];
+ const arc=(a,b,col)=>{const[x1,y1]=pt(a,R),[x2,y2]=pt(b,R);return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}" fill="none"/>`};
+ const tick=(v,t)=>{const[x,y]=pt(v,R+w/2+9);return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" font-size="10" fill="#66737d" text-anchor="middle">${t}</text>`};
+ const [nx,ny]=pt(m,R-w/2-6);const [kx1,ky1]=pt(cm,R-w/2),[kx2,ky2]=pt(cm,R+w/2);
+ const col=m>=.15?'#2f7d55':m>=.08?'#9a6a12':'#a84848';
+ return arc(lo,.08,'#f6c9c9')+arc(.08,.15,'#f6e7a9')+arc(.15,hi,'#bfe6d0')+
+  tick(lo,'−30%')+tick(0,'0%')+tick(.08,'8%')+tick(.15,'15%')+tick(hi,'40%')+
+  `<line x1="${kx1.toFixed(1)}" y1="${ky1.toFixed(1)}" x2="${kx2.toFixed(1)}" y2="${ky2.toFixed(1)}" stroke="#5c6b74" stroke-width="3" stroke-dasharray="3 2"><title>Conventional ${pct(cm)}</title></line>`+
+  `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#3a4750" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#3a4750"/>`+
+  `<text x="${cx}" y="${cy+44}" text-anchor="middle" font-size="30" font-weight="bold" fill="${col}">${pct(m)}</text>`;
+}
+function donutSVG(parts,total){
+ const cx=110,cy=110,R=84,w=30;let a0=-Math.PI/2,out='';const sum=parts.reduce((s,x)=>s+Math.max(0,x[1]),0)||1;
+ parts.forEach(([n,v,col])=>{if(v<=0)return;const a1=a0+2*Math.PI*v/sum,gap=.012;const s0=a0+gap,s1=Math.max(s0,a1-gap),lg=s1-s0>Math.PI?1:0;
+  out+=`<path d="M${(cx+R*Math.cos(s0)).toFixed(2)} ${(cy+R*Math.sin(s0)).toFixed(2)} A${R} ${R} 0 ${lg} 1 ${(cx+R*Math.cos(s1)).toFixed(2)} ${(cy+R*Math.sin(s1)).toFixed(2)}" stroke="${col}" stroke-width="${w}" fill="none"><title>${n}: ₹${r0(v)}/sq ft (${(v/sum*100).toFixed(0)}%)</title></path>`;a0=a1});
+ return out+`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="11" fill="#66737d">Total cost</text><text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="19" font-weight="bold" fill="#23303a">₹${r0(total)}</text><text x="${cx}" y="${cy+31}" text-anchor="middle" font-size="10" fill="#66737d">per sq ft</text>`;
+}
+function renderResults(c,p,r,conv){
+ const T=r.T,cat=r.cat,[vc,vtag,vt]=verdictOf(r.margin);
+ $('resTitle').textContent=`${c.name}, ${c.state} · Tier ${c.fwTier} · ${cat.name} · ${$('housingType').selectedOptions[0].textContent}`;
+ $('builderVerdict').className='verdict '+vc;
+ $('builderVerdict').innerHTML=`<span class="vi">${vc==='good'?'✔':vc==='warn'?'◐':'✖'}</span><span>${vt}</span>`;
+ $('gauge').innerHTML=gaugeSVG(r.margin,conv.margin);
+ $('gaugeCap').innerHTML=`Needle: this scenario · dashed tick: conventional (${pct(conv.margin)}) · 15% = viability hurdle`;
+ const d=r.margin-conv.margin;
+ const kpi=(cls,ic,l,v,n)=>`<div class="kpi ${cls}"><div class="ic">${ICON[ic]}</div><div><div class="kl">${l}</div><div class="kv">${v}</div><div class="kn">${n}</div></div></div>`;
+ $('kpis').innerHTML=
+  kpi('k-sky','home','Project homes',r.units.toLocaleString('en-IN'),`${r.ahUnits.toLocaleString('en-IN')} affordable · ${(r.units-r.ahUnits).toLocaleString('en-IN')} market`)+
+  kpi(r.profit>=0?'k-mint':'k-rose','coin','Project profit',money(r.profit),'Indicative, post-tax')+
+  kpi(d>=0?'k-aqua':'k-rose','up','Margin vs conventional',pp(d),`${pct(conv.margin)} → ${pct(r.margin)}`)+
+  kpi('k-lav','layers','Total FAR achieved',r.totalNominal.toFixed(2),`Ceiling ${T.cap[1].toFixed(1)} · ${(r.totalFar/r.totalNominal*100).toFixed(0)}% buildable`)+
+  kpi('k-peach','ruler','Unit at price ceiling',r.carpet.toFixed(0)+' sq m',`${cat.ceilTxt} ceiling · ${money(r.unitPrice)}`+(r.carpet<cat.min-.5?' · below band':''))+
+  kpi('k-butter','cost','Cost per sq ft','₹'+r0(r.cost),`Sale rate ₹${r0(c.priceRate)} · conv. ₹${r0(conv.cost)}`);
+
+ // sale price stack
+ const parts=[['Land',r.landCost,PAL.land],['TDR',r.farCost,PAL.tdr],['Construction',r.constructionCost,PAL.constr],['Finance / carry',r.financeCost,PAL.fin],['Statutory charges',r.chargeCost,PAL.stat],['Other costs (selling, overheads)',r.residual,PAL.other]];
+ const prePro=c.priceRate-r.cost,tax=prePro>0?prePro*.25:0,net=prePro-tax;
+ const seg=[...parts];if(prePro>0){seg.push(['Tax on profit',tax,'#e6e8ee']);seg.push(['Developer profit',net,PAL.profit]);}
+ const scale=Math.max(c.priceRate,r.cost);
+ const bar=seg.filter(x=>x[1]>0).map(([n,v,col])=>{const w=v/scale*100;return `<span style="width:${w}%;background:${col}" title="${n}: ₹${r0(v)}/sq ft (${(v/c.priceRate*100).toFixed(1)}% of sale rate)"><b>${w>7?Math.round(v/c.priceRate*100)+'%':''}</b></span>`}).join('');
+ const sp=c.priceRate/scale*100;
+ $('priceStack').innerHTML=`<div class="stackwrap"><div class="stack">${bar}</div><div class="marker ${sp>80?'endlab':''}" style="left:${Math.min(sp,99.6)}%"><i>Sale rate ₹${r0(c.priceRate)}</i></div></div>`+
+  `<div class="small" style="margin-top:8px">${prePro>0?`Of every ₹100 of sale price, about <b>₹${(net/c.priceRate*100).toFixed(1)}</b> stays with the developer after tax.`:`Cost exceeds the sale rate by <b>₹${r0(-prePro)}/sq ft</b>; the bar runs past the dashed sale-rate line.`}</div>`+
+  `<div class="lgrow">${seg.map(([n,v,col])=>`<div><span><i class="sw" style="display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:${col}"></i>${n}</span><b>₹${r0(v)}</b></div>`).join('')}</div>`;
+ $('donut').innerHTML=donutSVG(parts,r.cost);
+
+ // homes waffle
+ const ahc=Math.round(p.ah);
+ $('homes').innerHTML=`<div class="bignum">${r.units.toLocaleString('en-IN')}</div><div class="subnum">homes on ${p.plot.toFixed(2)} acres · each square = 1% of homes</div><div class="waffle">${Array.from({length:100},(_,i)=>`<i style="background:${i<ahc?PAL.ah:PAL.mkt}"></i>`).join('')}</div>`+
+  `<div class="lg" style="justify-content:center"><span><i class="sw" style="background:${PAL.ah}"></i>Affordable ${r.ahUnits.toLocaleString('en-IN')} (${ahc}%)</span><span><i class="sw" style="background:${PAL.mkt}"></i>Market-rate ${(r.units-r.ahUnits).toLocaleString('en-IN')}</span></div>`;
+
+ // FAR stack against tier ceiling
+ const fs=[['Base',p.baseFar,PAL.base],['Bonus',r.bonus,PAL.bonus],['Compensatory',r.comp,PAL.comp],['TDR',r.tdr,PAL.tdrF]];
+ const fcap=T.cap[1],fsc=Math.max(fcap,r.totalNominal);
+ $('farStack').innerHTML=`<div class="bignum">${r.totalNominal.toFixed(2)}</div><div class="subnum">total FAR · Tier ${c.fwTier} ceiling ${T.cap[0].toFixed(1)}–${fcap.toFixed(1)}</div>`+
+  `<div class="stackwrap"><div class="stack" style="height:28px;background:#f0f1f5">${fs.filter(x=>x[1]>0).map(([n,v,col])=>`<span style="width:${v/fsc*100}%;background:${col}" title="${n}: ${v.toFixed(2)}"><b>${v/fsc>.1?v.toFixed(2):''}</b></span>`).join('')}</div><div class="marker endlab" style="left:${fcap/fsc*100-.4}%"><i>Ceiling ${fcap.toFixed(1)}</i></div></div>`+
+  `<div class="lg">${fs.map(([n,v,col])=>`<span><i class="sw" style="background:${col}"></i>${n} ${v.toFixed(2)}</span>`).join('')}</div>`+
+  `<div class="small" style="margin-top:6px">${(r.totalFar/r.totalNominal*100).toFixed(0)}% of nominal FAR is buildable on this plot.${r.capHit?' <b>Requested FAR trimmed to the ceiling.</b>':''}</div>`;
+
+ // conventional vs scenario
+ const lo=Math.min(-.3,conv.margin,r.margin),hi=Math.max(.4,conv.margin,r.margin),X=v=>(v-lo)/(hi-lo)*100;
+ const x1=X(conv.margin),x2=X(r.margin);
+ const mb=(lab,a,b,fmtv)=>{const m=Math.max(a,b,1);return `<div class="mb"><span>${lab}</span><div><div class="t" title="Conventional"><i style="width:${a/m*100}%;background:#d3d9df"></i></div><div class="t" style="margin-top:3px" title="This scenario"><i style="width:${b/m*100}%;background:#9fcfd2"></i></div></div><span class="v">${fmtv(a)}<br>${fmtv(b)}</span></div>`};
+ $('convCompare').innerHTML=`<div class="small">Margin (red &lt; 8% · yellow 8–15% · green ≥ 15%)</div><div class="dumb" style="--a:${X(.08)}%;--b:${X(.15)}%"><div class="axis"></div><div class="lnk" style="left:${Math.min(x1,x2)}%;width:${Math.abs(x2-x1)}%"></div>`+
+  `<div class="pt" style="left:${x1}%;background:#d3d9df" title="Conventional ${pct(conv.margin)}"></div><div class="pt" style="left:${x2}%;background:#5ba8ae" title="This scenario ${pct(r.margin)}"></div>`+
+  `<div class="pl ${Math.abs(x2-x1)<34?'lo':''}" style="left:${Math.min(88,Math.max(12,x1))}%">Conv. ${pct(conv.margin)}</div><div class="pl" style="left:${Math.min(88,Math.max(12,x2))}%"><b>Now ${pct(r.margin)}</b></div></div>`+
+  `<div class="minibars">${mb('Cost ₹/sq ft',conv.cost,r.cost,v=>'₹'+r0(v))}${mb('Homes',conv.units,r.units,v=>v.toLocaleString('en-IN'))}</div>`+
+  `<div class="lg"><span><i class="sw" style="background:#d3d9df"></i>Conventional</span><span><i class="sw" style="background:#9fcfd2"></i>This scenario</span></div>`;
+
+ // eligibility chips
+ const minP=minParcel(c,p.scheme);
+ const rows=[
+  ['FAR within tier ceiling',r.capHit?'trimmed':'yes',!r.capHit],
+  ['Unit in carpet band',`${r.carpet.toFixed(0)} sq m (${cat.min}–${cat.max})`,r.carpet>=cat.min-.5],
+  ['Price within '+cat.ceilTxt,money(r.unitPrice),true],
+  ['Parcel ≥ minimum',`${p.plot.toFixed(2)} vs ${minP.toFixed(1)} ac`,p.plot>=minP],
+  ['Affordable-majority',r.wholly?'wholly affordable':r.major?'qualifies':'not met',r.major],
+  ['Release at occupancy','claw-back if not delivered',true]];
+ $('eligibility').innerHTML=rows.map(([a,b,ok])=>`<span class="chip ${ok?'good':'warn'}"><span>${ok?'✔':'!'}</span>${a}: <b>${b}</b></span>`).join('');
+ $('eligNote').textContent=r.major?'Full EDC deferral and free TDR are applied.':'Affordable-majority concessions need an AH share of at least 50%, Mandated EWS or Category A, and at least 100 homes.';
+ $('cityInsight').innerHTML=`<b>Tier ${c.fwTier} guidance:</b> ${T.lever}${c.ncr?'':' Outside NCR: the Framework tier schedule is applied by analogy.'} ${p.plot<(c.best||.75)?'The plot is below the source model’s best plot-size point, so a buildability penalty applies'+(p.plot<HECTARE_ACRE?' (reduced by the GDC setback relief).':'.'):''}${(c.fwTier==='III'||c.fwTier==='IV')&&p.scheme==='group'?' The Framework advises low-rise, plotted or builder-floor formats in this tier (Section 9).':''}`;
+}
+
+function renderCompare(c,p){
+ const A=model(c,{...p,...convP()}),B=model(c,p),C=model(c,{...p,...pkgP(c,p),...{}});
+ const cols=[A,B,C];
+ const row=(n,f)=>`<tr><td>${n}</td>${cols.map(x=>`<td class="right">${f(x)}</td>`).join('')}</tr>`;
+ $('compareTable').innerHTML=`<table class="tight"><tr><th>Builder metric</th><th class="right">Conventional</th><th class="right">Current sliders</th><th class="right">Framework package</th></tr>
+ ${row('Total FAR',x=>x.totalNominal.toFixed(2))}
+ ${row('Land cost, ₹/sq ft',x=>Math.round(x.landCost).toLocaleString('en-IN'))}
+ ${row('TDR loading, ₹/sq ft',x=>Math.round(x.farCost).toLocaleString('en-IN'))}
+ ${row('Finance / carry, ₹/sq ft',x=>Math.round(x.financeCost).toLocaleString('en-IN'))}
+ ${row('Statutory charges, ₹/sq ft',x=>Math.round(x.chargeCost).toLocaleString('en-IN'))}
+ ${row('Total cost, ₹/sq ft',x=>Math.round(x.cost).toLocaleString('en-IN'))}
+ ${row('Project homes',x=>x.units.toLocaleString('en-IN'))}
+ ${row('Developer margin',x=>'<b>'+pct(x.margin)+'</b>')}
+ ${row('Project profit',x=>money(x.profit))}
+ ${row('Result vs 15% hurdle',x=>{const v=verdictOf(x.margin);return `<span class="pill ${v[0]}">${v[1]}</span>`})}
+ </table>`;
+}
+function renderAll(p){
+ const rows=CITIES.map(cc=>{
+  const baseFar=(CITY_FAR[cc.name]||{plotted:2,group:2})[p.scheme];
+  const q={...p,plot:cc.best||.75,baseFar};
+  const a=model(cc,{...q,...convP()}),b=model(cc,{...q,...pkgP(cc,q)}),v=verdictOf(b.margin);
+  return {cc,a,b,v};
+ }).sort((x,y)=>(['I','II','III','IV'].indexOf(x.cc.fwTier)-['I','II','III','IV'].indexOf(y.cc.fwTier))||(y.b.margin-x.b.margin));
+ $('allCities').innerHTML=`<table class="tight"><tr><th>City</th><th>State</th><th>Tier</th><th class="right">Total FAR</th><th class="right">Conventional margin</th><th class="right">Framework package margin</th><th class="right">Gain</th><th>Result</th></tr>${rows.map(({cc,a,b,v})=>`<tr${cc.name===$('city').value?' style="background:#edf5f6"':''}><td><b>${cc.name}</b>${cc.ncr?'':' *'}</td><td>${cc.state}</td><td>${cc.fwTier}</td><td class="right">${b.totalNominal.toFixed(2)}</td><td class="right">${pct(a.margin)}</td><td class="right"><b>${pct(b.margin)}</b></td><td class="right">${pp(b.margin-a.margin)}</td><td><span class="pill ${v[0]}">${v[1]}</span></td></tr>`).join('')}</table><div class="small">* Outside NCR; Framework schedule applied by analogy.</div>`;
+}
+
+function renderMarginTable(){
+ const rows=CITIES.map(c=>{const q={cat:'A',scheme:'plotted',plot:c.best||.75,baseFar:(CITY_FAR[c.name]||{plotted:2}).plotted,construction:0};return {c,m:model(c,{...q,...convP()}).margin}});
+ $('marginTable').innerHTML=`<table class="tight"><tr><th>City</th><th>Tier</th><th class="right">Six Principles</th><th class="right">Framework Fig. 1</th><th class="right">This dashboard</th></tr>${rows.map(({c,m})=>`<tr><td>${c.name}</td><td>${c.fwTier}</td><td class="right">${pct(OLD_BASE[c.name]??c.base)}</td><td class="right">${c.fig1==null?'—':pct(c.fig1)}</td><td class="right"><b>${pct(m)}</b></td></tr>`).join('')}</table><p class="small">This dashboard: conventional case (no concessions), Affordable Plotted base FAR, each city’s best plot size, land and construction at the Six Principles rates (or your edits). It is computed from costs, not calibrated to either source, so it is lower than Six Principles where Six Principles’ land cost implied more saleable floor area than the base FAR allows.</p>`;
+}
+function resetDefaults(){
+ $('category').value='A';$('housingType').value='plotted';
+ const c=selected();loadRates();$('plot').value=Math.min(5,Math.max(.25,c.best||.75));
+ $('construction').value=0;
+ applyCityFar();applyPreset('pkg');
+}
+function init(){
+ CITIES.forEach(c=>{let o=document.createElement('option');o.value=c.name;o.textContent=`${c.name} — ${c.state} (Tier ${c.fwTier})`;$('city').appendChild(o)});
+ const states={};CITIES.forEach(c=>(states[c.state]??=[]).push(`${c.name} (Tier ${c.tier})`));
+ $('stateList').innerHTML=Object.entries(states).sort().map(([s,cs])=>`<div class="state"><b>${s}</b><span class="small">${cs.join(', ')}</span></div>`).join('');
+ renderMarginTable();
+ $('landTable').innerHTML=`<table class="tight"><tr><th>City</th><th class="right">Six Principles</th><th class="right">Used</th><th>Basis and source</th></tr>${CITIES.map(c=>`<tr><td>${c.name}</td><td class="right">${c.sixLand.toLocaleString('en-IN')}</td><td class="right"><b>${c.landRate.toLocaleString('en-IN')}</b></td><td>${LAND_SRC[c.name]||'Not updated: no current official rate found online. Enter the district collector/circle rate on page 1.'}</td></tr>`).join('')}</table>`;
+ ['plot','baseFar'].concat(ALL).forEach(id=>$(id).addEventListener('input',()=>{preset='custom';calculate()}));
+ $('city').addEventListener('change',resetDefaults);
+ $('category').addEventListener('change',()=>{preset==='custom'?calculate():applyPreset(preset)});
+ $('housingType').addEventListener('change',()=>{applyCityFar();preset==='custom'?calculate():applyPreset(preset)});
+ $('resetDefaults').addEventListener('click',resetDefaults);
+ ['landRate','constrRate'].forEach(id=>$(id).addEventListener('input',()=>{readRates();calculate()}));
+ $('resetRates').addEventListener('click',()=>{delete RATES[selected().name];loadRates();calculate()});
+ $('pConv').addEventListener('click',()=>applyPreset('conv'));
+ $('pPkg').addEventListener('click',()=>applyPreset('pkg'));
+ $('pAnx').addEventListener('click',()=>applyPreset('anx'));
+ $('city').value='Meerut';$('plot').value='1';$('housingType').value='plotted';loadRates();applyCityFar();applyPreset('pkg');
+}
+init();
+</script>
+</body></html>
